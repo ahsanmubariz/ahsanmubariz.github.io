@@ -1,0 +1,268 @@
+/* Exploded laminate stack. Desktop pin + tablet/mobile ply wipe. */
+
+/* ---- tablet / mobile: depth gauge fills as the row wipes in ---- */
+.stk-m .layer {
+  --fill: 1;
+}
+.stk-m .layer-name::after {
+  background:
+    linear-gradient(var(--ink-a) 0 0) 0 0 / calc(var(--fill) * var(--d) * 100% / 6) 100% no-repeat,
+    repeating-linear-gradient(90deg, var(--rule) 0 calc(100% / 6 - 2px), transparent 0 calc(100% / 6));
+}
+
+/* ---- desktop stage ---- */
+.stk-on .layers {
+  display: none;
+}
+
+.stk-stage {
+  --m: 0;
+  position: relative;
+  height: 100svh;
+  min-height: 36rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  align-items: center;
+  gap: 4rem;
+  padding: 5rem 0 6.5rem;
+  overflow: clip;
+}
+
+.stk-scene {
+  position: relative;
+  align-self: stretch;
+  perspective: 1600px;
+  perspective-origin: 50% 40%;
+}
+
+.stk-rig {
+  --w: 340px;
+  --h: 218px;
+  --t: 12px;
+  position: absolute;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.stk-ply {
+  --a: 0;
+  position: absolute;
+  left: calc(var(--w) / -2);
+  top: calc(var(--h) / -2);
+  width: var(--w);
+  height: var(--h);
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+}
+
+.stk-top,
+.stk-halo {
+  position: absolute;
+  inset: 0;
+}
+.stk-top {
+  color: var(--c);
+  background:
+    linear-gradient(115deg, color-mix(in oklab, var(--paper) 55%, transparent), transparent 38%),
+    color-mix(in oklab, var(--c) calc(9% + var(--a) * 24%), color-mix(in oklab, var(--paper) 55%, transparent));
+  border: 1.5px solid color-mix(in oklab, var(--c) calc(55% + var(--a) * 45%), transparent);
+  overflow: hidden;
+}
+.stk-halo {
+  box-shadow: 0 0 0 1px var(--c), 0 0 46px 4px color-mix(in oklab, var(--c) 70%, transparent);
+  opacity: calc(var(--a) * 0.55);
+  pointer-events: none;
+}
+[data-uv] .stk-halo {
+  opacity: calc(var(--a) * 0.9);
+}
+
+.stk-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+  stroke-linejoin: round;
+  opacity: calc(0.45 + var(--a) * 0.55);
+  filter: var(--glow);
+}
+.stk-art * {
+  vector-effect: non-scaling-stroke;
+}
+
+.stk-ply-label {
+  position: absolute;
+  left: 0.7rem;
+  bottom: 0.55rem;
+  padding: 0.12rem 0.4rem;
+  background: var(--paper);
+  color: var(--c);
+  font: 600 0.62rem/1.4 var(--mono);
+  font-stretch: 87.5%;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Thickness: four slabs folded down from the top face. */
+.stk-side {
+  position: absolute;
+  background: color-mix(in oklab, var(--c) 60%, var(--paper));
+  backface-visibility: hidden;
+}
+.stk-n,
+.stk-s {
+  left: 0;
+  width: 100%;
+  height: var(--t);
+}
+.stk-s {
+  top: 100%;
+  transform-origin: top;
+  transform: rotateX(-90deg);
+  filter: brightness(0.82);
+}
+.stk-n {
+  top: calc(var(--t) * -1);
+  transform-origin: bottom;
+  transform: rotateX(90deg);
+  filter: brightness(0.7);
+}
+.stk-e,
+.stk-w {
+  top: 0;
+  width: var(--t);
+  height: 100%;
+}
+.stk-e {
+  left: 100%;
+  transform-origin: left;
+  transform: rotateY(90deg);
+  filter: brightness(0.9);
+}
+.stk-w {
+  left: calc(var(--t) * -1);
+  transform-origin: right;
+  transform: rotateY(-90deg);
+  filter: brightness(0.75);
+}
+
+/* Leader line */
+.stk-leader {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  opacity: 0;
+  fill: var(--ink-b);
+  stroke: var(--ink-b);
+  filter: var(--glow);
+}
+.stk-leader path {
+  fill: none;
+  stroke-width: 1.25;
+  stroke-dasharray: 5 4;
+}
+.stk-leader circle,
+.stk-leader rect {
+  stroke: none;
+}
+
+/* Detail panel: cards stack in one grid cell. */
+.stk-panel {
+  display: grid;
+  align-self: center;
+  padding: 1.75rem 0 1.75rem 2rem;
+  border-left: 1px solid var(--rule);
+  opacity: calc(0.15 + var(--m) * 0.85);
+}
+.stk-card {
+  grid-area: 1 / 1;
+  display: grid;
+  align-content: center;
+  gap: 1.2rem;
+  pointer-events: none;
+  > * {
+    will-change: clip-path, transform;
+  }
+  &.is-on {
+    pointer-events: auto;
+  }
+  .layer-links {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.4rem;
+  }
+  .layer-name {
+    font-size: 0.8rem;
+  }
+}
+
+.stk-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* Depth gauge: six cells, pinned to the foot of the stage. */
+.stk-gauge {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.5rem;
+  opacity: calc(0.25 + var(--m) * 0.75);
+}
+.stk-cell {
+  display: grid;
+  gap: 0.15rem 0.6rem;
+  grid-template-columns: auto 1fr;
+  padding: 0.6rem 0 0;
+  border: 0;
+  background: none;
+  color: var(--ink-soft);
+  font: 600 0.7rem/1.3 var(--mono);
+  font-stretch: 87.5%;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.25s;
+  &[data-on] {
+    color: var(--ink-a);
+  }
+  &:hover {
+    color: var(--ink-b);
+  }
+}
+.stk-cell-bar {
+  grid-column: 1 / -1;
+  order: -1;
+  height: 0.4rem;
+  background: var(--rule);
+  overflow: hidden;
+  i {
+    display: block;
+    height: 100%;
+    background: var(--ink-a);
+    transform-origin: left;
+    transform: scaleX(0);
+  }
+}
+
+.stack.stk-on {
+  padding-bottom: 1.5rem;
+}
+.stk-stage {
+  padding-bottom: 5.5rem;
+}

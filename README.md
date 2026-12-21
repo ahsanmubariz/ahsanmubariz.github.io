@@ -1,6 +1,6 @@
 # Ahsan Mubariz — Portfolio
 
-A motion-rich personal portfolio built with Vite, semantic HTML/CSS, and GSAP. It is configured for static deployment to GitHub Pages.
+A personal portfolio styled as a security-printed identity document: generated guilloche, a real ICAO 9303 MRZ and a UV-light theme. Vite, semantic HTML, modern CSS (scroll-driven animations, View Transitions) and ~3 kB of JS. It is configured for static deployment to GitHub Pages.
 
 ## Local development
 

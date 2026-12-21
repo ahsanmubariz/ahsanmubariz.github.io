@@ -1,156 +1,133 @@
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource-variable/martian-mono/wdth.css';
 import './style.css';
+import { motionOn, register, start, stop } from './motion/core.js';
+import passport from './scenes/passport.js';
+import stack from './scenes/stack.js';
+import type from './fx/type.js';
 
-gsap.registerPlugin(ScrollTrigger);
+const SVG = 'http://www.w3.org/2000/svg';
+const root = document.documentElement;
+// Motion is on by default, whatever the OS setting; this switch turns it off (WCAG 2.2.2).
+const motionToggle = document.querySelector('[data-motion-toggle]');
+motionToggle.setAttribute('aria-pressed', String(motionOn()));
+motionToggle.addEventListener('click', () => {
+  const on = !motionOn();
+  if (on) root.removeAttribute('data-motion');
+  else root.setAttribute('data-motion', 'off');
+  motionToggle.setAttribute('aria-pressed', String(on));
+  try {
+    localStorage.setItem('motion', on ? 'on' : 'off');
+  } catch {}
+  if (on) start();
+  else stop();
+});
 
 document.querySelector('[data-year]').textContent = new Date().getFullYear();
 
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const finePointer = window.matchMedia('(pointer: fine)').matches;
+/* Guilloche: bands of closed curves whose radius is a sum of sines.
+   Each ring shifts its phase a little, so neighbours cross and weave. */
+const BANDS = {
+  portrait: [
+    { from: 70, to: 94, rings: 22, petals: 24, amp: 7, wobble: 5, ink: 'a' },
+    { from: 30, to: 62, rings: 20, petals: 13, amp: 11, wobble: 3, ink: 'b' },
+    { from: 8, to: 24, rings: 10, petals: 7, amp: 6, wobble: 0, ink: 'a' },
+  ],
+  mark: [
+    { from: 60, to: 92, rings: 5, petals: 10, amp: 10, wobble: 0, ink: 'a' },
+    { from: 24, to: 46, rings: 4, petals: 6, amp: 9, wobble: 0, ink: 'b' },
+  ],
+};
 
-function preparePath(path) {
-  const length = path.getTotalLength();
-  path.style.strokeDasharray = `${length}`;
-  path.style.strokeDashoffset = `${length}`;
-  return length;
-}
-
-const heroPath = document.querySelector('[data-hero-route]');
-const journeyPath = document.querySelector('[data-journey-path]');
-
-if (!reduceMotion) {
-  const heroLength = preparePath(heroPath);
-  const journeyLength = preparePath(journeyPath);
-
-  const intro = gsap.timeline({ defaults: { ease: 'expo.out' } });
-  intro
-    .from('.site-header', { yPercent: -110, duration: 1.1 })
-    .from('.survey-scale', { clipPath: 'inset(0 100% 0 0)', duration: 1.2 }, 0.15)
-    .from('.role-line', { y: 22, autoAlpha: 0, duration: 0.8 }, 0.28)
-    .from('.headline-line > span', { yPercent: 110, duration: 1.2, stagger: 0.12 }, 0.32)
-    .from('.hero-intro', { y: 28, autoAlpha: 0, duration: 0.9 }, 0.7)
-    .to(heroPath, { strokeDashoffset: 0, duration: 1.9 }, 0.45)
-    .from('.route-node', { scale: 0, transformOrigin: 'center', duration: 0.8, stagger: 0.1 }, 0.82)
-    .from('.trace-link', { x: -30, autoAlpha: 0, duration: 0.8 }, 1.15)
-    .from('.hero-coordinates span', { x: 20, autoAlpha: 0, duration: 0.6, stagger: 0.08 }, 1.2);
-
-  const routeChaser = document.querySelector('[data-route-chaser]');
-  const chaseState = { distance: 0 };
-  const chaseTween = gsap.to(chaseState, {
-    distance: heroLength,
-    duration: 5.5,
-    repeat: -1,
-    ease: 'none',
-    onUpdate: () => {
-      const point = heroPath.getPointAtLength(chaseState.distance);
-      gsap.set(routeChaser, { attr: { cx: point.x, cy: point.y } });
-    },
-  });
-
-  let heroIsVisible = true;
-  const syncChaser = () => {
-    if (heroIsVisible && !document.hidden) chaseTween.resume();
-    else chaseTween.pause();
-  };
-  new IntersectionObserver(([entry]) => {
-    heroIsVisible = entry.isIntersecting;
-    syncChaser();
-  }, { threshold: 0.02 }).observe(document.querySelector('.hero'));
-  document.addEventListener('visibilitychange', syncChaser);
-
-  gsap.to('.hero-copy', {
-    yPercent: 18,
-    ease: 'none',
-    scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.7 },
-  });
-
-  gsap.to(journeyPath, {
-    strokeDashoffset: 0,
-    ease: 'none',
-    scrollTrigger: { trigger: '.route-section', start: 'top 65%', end: 'bottom 55%', scrub: 0.5 },
-  });
-
-  document.querySelectorAll('.route-band').forEach((band, index) => {
-    gsap.from(band.querySelector('h2'), {
-      xPercent: index % 2 === 0 ? -30 : 30,
-      clipPath: 'inset(0 100% 0 0)',
-      ease: 'expo.out',
-      scrollTrigger: { trigger: band, start: 'top 78%', end: 'top 35%', scrub: 0.7 },
-    });
-    gsap.from(band.querySelectorAll('.route-band-copy > *'), {
-      y: 42,
-      autoAlpha: 0,
-      duration: 1,
-      stagger: 0.1,
-      ease: 'expo.out',
-      scrollTrigger: { trigger: band, start: 'top 62%', once: true },
-    });
-  });
-
-  document.querySelectorAll('.project-row').forEach((row, index) => {
-    gsap.from(row, {
-      xPercent: index % 2 ? 9 : -9,
-      clipPath: index % 2 ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)',
-      duration: 1.15,
-      ease: 'expo.out',
-      scrollTrigger: { trigger: row, start: 'top 86%', once: true },
-    });
-  });
-
-  gsap.from('.experience-track > li', {
-    y: 60,
-    autoAlpha: 0,
-    stagger: 0.16,
-    duration: 1,
-    ease: 'expo.out',
-    scrollTrigger: { trigger: '.experience-track', start: 'top 78%', once: true },
-  });
-
-  gsap.to('.contact-route i', {
-    scaleX: 1,
-    transformOrigin: 'left',
-    ease: 'none',
-    scrollTrigger: { trigger: '.contact-section', start: 'top 82%', end: 'top 32%', scrub: 0.6 },
-  });
-
-  ScrollTrigger.create({
-    start: 120,
-    onUpdate: (self) => document.querySelector('[data-header]').classList.toggle('is-condensed', self.direction === 1),
-  });
-
-  if (finePointer) {
-    const hero = document.querySelector('.hero');
-    const routeNodes = gsap.utils.toArray('.route-node');
-    hero.addEventListener('pointermove', (event) => {
-      const bounds = hero.getBoundingClientRect();
-      const x = (event.clientX - bounds.left) / bounds.width - 0.5;
-      const y = (event.clientY - bounds.top) / bounds.height - 0.5;
-      gsap.to(routeNodes, { x: x * 14, y: y * 10, duration: 0.8, ease: 'expo.out', overwrite: true });
-    });
+function ring(base, petals, amp, wobble, phase, steps = 480) {
+  let d = '';
+  for (let i = 0; i <= steps; i++) {
+    const t = (i / steps) * Math.PI * 2;
+    const r = base + amp * Math.sin(petals * t + phase) + wobble * Math.sin(3 * t - phase * 2);
+    d += `${i ? 'L' : 'M'}${(r * Math.cos(t)).toFixed(2)} ${(r * Math.sin(t)).toFixed(2)}`;
   }
-
-  window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
-} else {
-  [heroPath, journeyPath].forEach((path) => {
-    path.style.strokeDasharray = 'none';
-    path.style.strokeDashoffset = '0';
-  });
+  return `${d}Z`;
 }
 
-if (finePointer && !reduceMotion) {
-  const cursor = document.querySelector('[data-cursor]');
-  const moveX = gsap.quickTo(cursor, 'x', { duration: 0.32, ease: 'expo.out' });
-  const moveY = gsap.quickTo(cursor, 'y', { duration: 0.32, ease: 'expo.out' });
-
-  window.addEventListener('pointermove', (event) => {
-    cursor.classList.add('is-visible');
-    moveX(event.clientX);
-    moveY(event.clientY);
-  });
-
-  document.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('pointerenter', () => gsap.to(cursor, { scale: 1.6, duration: 0.22, ease: 'expo.out' }));
-    link.addEventListener('pointerleave', () => gsap.to(cursor, { scale: 1, duration: 0.18, ease: 'expo.out' }));
-  });
+for (const svg of document.querySelectorAll('[data-rosette]')) {
+  let index = 0;
+  for (const band of BANDS[svg.dataset.rosette]) {
+    for (let k = 0; k < band.rings; k++) {
+      const p = document.createElementNS(SVG, 'path');
+      const base = band.from + ((band.to - band.from) * k) / Math.max(1, band.rings - 1);
+      p.setAttribute('d', ring(base, band.petals, band.amp, band.wobble, (k * Math.PI) / band.rings));
+      p.setAttribute('pathLength', '1');
+      p.setAttribute('class', `ink-${band.ink}`);
+      p.style.setProperty('--i', index++);
+      svg.append(p);
+    }
+  }
 }
+
+/* Security-paper fibres: short curved strokes from a seeded generator,
+   so every visit gets the same sheet of paper. */
+const fibers = document.querySelector('[data-fibers]');
+let seed = 9303;
+const rand = () => {
+  seed = (seed + 0x6d2b79f5) | 0;
+  let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+};
+fibers.setAttribute('viewBox', '0 0 1000 1000');
+for (let i = 0; i < 90; i++) {
+  const x = rand() * 1000;
+  const y = rand() * 1000;
+  const a = rand() * Math.PI * 2;
+  const len = 6 + rand() * 12;
+  const p = document.createElementNS(SVG, 'path');
+  const bend = (rand() - 0.5) * 10;
+  p.setAttribute(
+    'd',
+    `M${x} ${y}q${(Math.cos(a) * len) / 2 + bend} ${(Math.sin(a) * len) / 2 - bend} ${Math.cos(a) * len} ${Math.sin(a) * len}`,
+  );
+  p.setAttribute('class', `fiber fiber-${i % 3}`);
+  fibers.append(p);
+}
+
+/* UV light: the theme switch. With View Transitions it sweeps out from the
+   button like a lamp being switched on; without them it just changes. */
+const toggle = document.querySelector('[data-uv-toggle]');
+const themeColor = document.querySelector('meta[name="theme-color"]');
+
+function syncToggle() {
+  const on = root.hasAttribute('data-uv');
+  toggle.setAttribute('aria-pressed', String(on));
+  themeColor.content = on ? '#0f0a24' : '#e8ece4';
+}
+syncToggle();
+
+toggle.addEventListener('click', () => {
+  const flip = () => {
+    root.toggleAttribute('data-uv');
+    try {
+      localStorage.setItem('uv', root.hasAttribute('data-uv') ? '1' : '0');
+    } catch {}
+    syncToggle();
+  };
+
+  if (!document.startViewTransition || !motionOn()) return flip();
+
+  const box = toggle.getBoundingClientRect();
+  const x = box.left + box.width / 2;
+  const y = box.top + box.height / 2;
+  const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+
+  document.startViewTransition(flip).ready.then(() => {
+    root.animate(
+      { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+      { duration: 650, easing: 'cubic-bezier(.2,.7,.1,1)', pseudoElement: '::view-transition-new(root)' },
+    );
+  });
+});
+
+/* Scenes mount after the rosettes and fibres exist, so they can animate them. */
+register(passport);
+register(stack);
+register(type);
+start();

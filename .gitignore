@@ -3,3 +3,4 @@
 /scripts/
 /dist/
 /node-modules
+*.pdf

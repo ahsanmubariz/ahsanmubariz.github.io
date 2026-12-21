@@ -1,0 +1,130 @@
+/* passport scene: only exists while motion is on (all nodes are injected by passport.js) */
+.doc-card:has(> .pp-foil) {
+  isolation: isolate;
+  will-change: transform;
+  /* the foil sits under the text, so let it show through the portrait plate */
+  .doc-portrait {
+    background: color-mix(in oklab, var(--paper) 25%, transparent);
+  }
+}
+
+.pp-foil {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  [data-uv] & {
+    mix-blend-mode: screen;
+  }
+}
+
+.pp-glare {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: var(--ga, 0);
+  background: radial-gradient(
+    circle at var(--gx, 50%) var(--gy, 50%),
+    color-mix(in oklab, white 55%, transparent),
+    transparent 46%
+  );
+  mix-blend-mode: soft-light;
+}
+
+/* UV torch: a violet-lit window onto the fluorescent layer */
+.pp-torch {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s;
+  background: #0f0a24;
+  mask-image: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), #000 62px, transparent 72px);
+  -webkit-mask-image: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), #000 62px, transparent 72px);
+  &.is-lit {
+    opacity: 1;
+  }
+  [data-uv] & {
+    display: none;
+  }
+  .doc-portrait {
+    position: absolute;
+    background: none;
+    border-color: transparent;
+    svg {
+      stroke-width: 0.6;
+      filter: drop-shadow(0 0 2px #ffe45c);
+    }
+  }
+  .ink-a {
+    stroke: #ffe45c;
+  }
+  .ink-b {
+    stroke: #ff6fb5;
+  }
+  .uv-ink {
+    opacity: 1;
+    color: #ff6fb5;
+    mix-blend-mode: normal;
+  }
+}
+
+.pp-ring {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 3;
+  width: 140px;
+  height: 140px;
+  margin: -70px 0 0 -70px;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  border: 1px solid color-mix(in oklab, var(--ink-b) 70%, transparent);
+  transition: opacity 0.25s;
+  &.is-lit {
+    opacity: 1;
+  }
+  [data-uv] & {
+    display: none;
+  }
+}
+
+.pp-cap {
+  position: absolute;
+  right: 0.9rem;
+  bottom: 0.45rem;
+  z-index: 5;
+  pointer-events: none;
+  font: 500 0.56rem/1 var(--mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-b);
+  opacity: 0;
+  transition: opacity 0.5s;
+  &.is-on {
+    opacity: 1;
+  }
+}
+
+/* Laser pass over the MRZ */
+.pp-scan {
+  position: absolute;
+  z-index: 3;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  i {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 38%;
+    border-right: 2px solid var(--ink-b);
+    background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--ink-b) 28%, transparent));
+    box-shadow: 4px 0 14px var(--ink-b);
+  }
+}
