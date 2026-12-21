@@ -3,319 +3,388 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#dccfae" />
+    <meta name="theme-color" content="#e8ece4" />
     <meta
       name="description"
-      content="Ahsan Mubariz is a product owner and software engineer focused on digital identity, cybersecurity, and full-stack systems."
+      content="Ahsan Mubariz owns digital identity products at INA Digital / PERURI and builds the hard parts himself: post-quantum signatures, ePassport applets, identity wallets."
     />
-    <meta property="og:title" content="Ahsan Mubariz — Product Owner & Engineer" />
+    <meta property="og:title" content="Ahsan Mubariz — Digital identity, from silicon to browser" />
     <meta
       property="og:description"
-      content="Digital identity product work, security research, and working software."
+      content="Product owner for digital identity at INA Digital / PERURI. Post-quantum cryptography, credentials and working prototypes."
     />
     <meta property="og:type" content="website" />
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-    <link
-      rel="preload"
-      href="./fonts/anton-latin-400-normal.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link
-      rel="preload"
-      href="./fonts/manrope-latin-wght-normal.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <title>Ahsan Mubariz — Product Owner & Engineer</title>
+    <title>Ahsan Mubariz — Digital identity, from silicon to browser</title>
+    <script>
+      // Set the UV theme before first paint so the page never flashes the wrong ink.
+      try {
+        const saved = localStorage.getItem('uv');
+        const uv = saved ? saved === '1' : matchMedia('(prefers-color-scheme: dark)').matches;
+        if (uv) document.documentElement.setAttribute('data-uv', '');
+        // Motion is on by default; the header switch turns it off and remembers.
+        if (localStorage.getItem('motion') === 'off') document.documentElement.setAttribute('data-motion', 'off');
+      } catch {}
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
+    <svg class="fibers" data-fibers aria-hidden="true" preserveAspectRatio="none"></svg>
 
-    <header class="site-header" data-header>
+    <header class="site-header">
       <a class="wordmark" href="#top" aria-label="Ahsan Mubariz, back to top">
-        <span class="wordmark-mark" aria-hidden="true"><i></i></span>
+        <svg class="wordmark-rosette" data-rosette="mark" viewBox="-100 -100 200 200" aria-hidden="true"></svg>
         <span>Ahsan Mubariz</span>
       </a>
-      <nav class="site-nav" aria-label="Primary navigation">
-        <a href="#work">Work</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#stack">Work</a>
         <a href="#writing">Writing</a>
-        <a href="#about">About</a>
+        <a href="#record">Record</a>
       </nav>
-      <a
-        class="header-link"
-        href="https://www.linkedin.com/in/ahsan-mubariz-7b070b184/"
-        target="_blank"
-        rel="noreferrer"
-      >
-        Connect
-        <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M5 3h8v8" /></svg>
-      </a>
+      <button class="uv-toggle" type="button" data-motion-toggle aria-pressed="true">
+        <span class="uv-lamp" aria-hidden="true"></span>
+        Motion
+      </button>
+      <button class="uv-toggle" type="button" data-uv-toggle aria-pressed="false">
+        <span class="uv-lamp" aria-hidden="true"></span>
+        UV light
+      </button>
     </header>
 
     <main id="main">
       <section class="hero" id="top" aria-labelledby="hero-title">
-        <div class="survey-scale" aria-hidden="true">
-          <span>Question</span><i></i><span>Product</span><i></i><span>Security</span><i></i><span>Code</span><i></i><span>Ship</span>
-        </div>
+        <h1 id="hero-title" class="hero-name">
+          <span>Ahsan</span>
+          <span>Mubariz</span>
+        </h1>
 
-        <div class="hero-copy">
-          <p class="role-line">Product owner · identity systems · software engineer</p>
-          <h1 id="hero-title">
-            <span class="headline-line"><span>From public</span></span>
-            <span class="headline-line"><span>problem to</span></span>
-            <span class="headline-line"><span>working system.</span></span>
-          </h1>
-          <p class="hero-intro">
-            I research digital identity and security problems, set the product direction,
-            and build prototypes teams can test.
-          </p>
-        </div>
+        <p class="hero-lede">
+          I own digital identity products at INA Digital, the GovTech team at PERURI:
+          INApas, PERURI ID and custom IAM. Alongside that, I build the parts product
+          owners usually only read about, from post-quantum signatures in Verilog to an
+          ePassport chip applet.
+        </p>
 
-        <svg class="hero-route" viewBox="0 0 900 640" role="img" aria-label="A route connecting a question to product, security, and code">
-          <path class="route-shadow" d="M42 70H128V174H302V254H474V372H650V454H850" />
-          <path class="route-draw" data-hero-route d="M42 70H128V174H302V254H474V372H650V454H850" />
-          <g class="route-node-position" data-node="question" transform="translate(42 70)">
-            <g class="route-node">
-              <circle class="node-ring" r="26" /><circle class="node-core" r="8" />
-              <text x="0" y="-42">QUESTION</text>
-            </g>
-          </g>
-          <g class="route-node-position" data-node="product" transform="translate(302 254)">
-            <g class="route-node">
-              <circle class="node-ring" r="26" /><circle class="node-core" r="8" />
-              <text x="0" y="-42">PRODUCT</text>
-            </g>
-          </g>
-          <g class="route-node-position" data-node="security" transform="translate(474 372)">
-            <g class="route-node">
-              <circle class="node-ring" r="26" /><circle class="node-core" r="8" />
-              <text x="0" y="-42">SECURITY</text>
-            </g>
-          </g>
-          <g class="route-node-position" data-node="code" transform="translate(650 454)">
-            <g class="route-node">
-              <circle class="node-ring" r="26" /><circle class="node-core" r="8" />
-              <text x="0" y="-42">CODE</text>
-            </g>
-          </g>
-          <circle class="route-chaser" data-route-chaser r="9" cx="42" cy="70" />
-        </svg>
+        <figure class="doc">
+          <div class="doc-card">
+            <p class="microprint" aria-hidden="true">AHSANMUBARIZ·IDENTITY·TRUST·AHSANMUBARIZ·IDENTITY·TRUST·AHSANMUBARIZ·IDENTITY·TRUST·AHSANMUBARIZ·IDENTITY·TRUST·AHSANMUBARIZ·IDENTITY·TRUST·AHSANMUBARIZ·IDENTITY·TRUST·</p>
 
-        <a class="trace-link" href="#route">
-          <span>Trace the route</span>
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h15M14 6l6 6-6 6" /></svg>
-        </a>
+            <div class="doc-head">
+              <span>Specimen · Portfolio data page</span>
+              <span>Jenis / Type <b>V2</b></span>
+              <span>Kode / Code <b>IDN</b></span>
+            </div>
 
-        <div class="hero-coordinates" aria-hidden="true">
-          <span>05°08′S</span><span>119°24′E</span><span>UTC +08</span>
-        </div>
-      </section>
+            <div class="doc-body">
+              <div class="doc-portrait">
+                <svg data-rosette="portrait" viewBox="-100 -100 200 200" role="img" aria-label="A guilloche rosette in place of a photo"></svg>
+              </div>
 
-      <section class="route-section" id="route" aria-label="How I work from product research to working code">
-        <svg class="journey-route" viewBox="0 0 120 1000" preserveAspectRatio="none" aria-hidden="true">
-          <path class="journey-track" d="M60 0V1000" />
-          <path class="journey-progress" data-journey-path d="M60 0V1000" />
-        </svg>
+              <dl class="doc-fields">
+                <div><dt>Nama keluarga / Surname</dt><dd>MUBARIZ</dd></div>
+                <div><dt>Nama / Given names</dt><dd>AHSAN</dd></div>
+                <div class="wide"><dt>Peran / Role</dt><dd>PRODUCT OWNER, DIGITAL IDENTITY</dd></div>
+                <div class="wide"><dt>Instansi / Authority</dt><dd>INA DIGITAL · PERURI</dd></div>
+                <div><dt>Domisili / Based in</dt><dd>JAKARTA</dd></div>
+                <div><dt>Menulis kode / Coding since</dt><dd>2021</dd></div>
+              </dl>
+            </div>
 
-        <article class="route-band route-band-product">
-          <div class="band-node" aria-hidden="true"><span></span></div>
-          <div class="route-band-title">
-            <h2>Product</h2>
-          </div>
-          <div class="route-band-copy">
-            <p>
-              I study the system and the people using it, then turn what I learn
-              into roadmaps, backlogs, and clear priorities.
+            <p class="uv-ink" aria-hidden="true">Trust is a product decision</p>
+
+            <p class="mrz" aria-label="Machine readable zone">
+              <span>P&lt;IDNMUBARIZ&lt;&lt;AHSAN&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</span>
+              <span>PORTFOLIO1IDN&lt;&lt;&lt;&lt;&lt;&lt;0&lt;&lt;&lt;&lt;&lt;&lt;&lt;0PRODUCT&lt;OWNER&lt;60</span>
             </p>
-            <ul aria-label="Product focus areas">
-              <li>Digital identity research</li>
-              <li>Product roadmaps</li>
-              <li>Backlog &amp; stories</li>
-            </ul>
           </div>
-        </article>
-
-        <article class="route-band route-band-security">
-          <div class="band-node" aria-hidden="true"><span></span></div>
-          <div class="route-band-title">
-            <h2>Security</h2>
-          </div>
-          <div class="route-band-copy">
-            <p>
-              I work through authentication, proof-of-possession, cryptography,
-              and privacy early, while changes are still cheap.
-            </p>
-            <ul aria-label="Security focus areas">
-              <li>IAM &amp; authentication</li>
-              <li>WebAuthn &amp; DPoP</li>
-              <li>Ethical hacking</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="route-band route-band-code">
-          <div class="band-node" aria-hidden="true"><span></span></div>
-          <div class="route-band-title">
-            <h2>Code</h2>
-          </div>
-          <div class="route-band-copy">
-            <p>
-              I build enough to test the idea, whether that means a browser-local tool,
-              a full-stack service, or a mobile interface.
-            </p>
-            <ul aria-label="Engineering focus areas">
-              <li>React &amp; Node.js</li>
-              <li>Go &amp; Java</li>
-              <li>Infrastructure</li>
-            </ul>
-          </div>
-        </article>
+          <figcaption>
+            The check digits in the bottom lines are real: ICAO 9303, 7-3-1 weighting, the rule
+            every passport reader runs. Some of the ink only shows under UV.
+          </figcaption>
+        </figure>
       </section>
 
-      <section class="work-section" id="work" aria-labelledby="work-title">
-        <div class="section-heading">
-          <h2 id="work-title">Proof in the work.</h2>
-          <p>Public projects you can inspect, including security experiments, privacy-first tools, and full-stack starters.</p>
-        </div>
-
-        <div class="project-list">
-          <a class="project-row project-featured" href="https://github.com/ahsanmubariz/offline_pdf_parser_wasm" target="_blank" rel="noreferrer">
-            <div class="project-index" aria-hidden="true"><span>LOCAL</span><i></i></div>
-            <div class="project-main">
-              <h3>LiteParse Web</h3>
-              <p>Parses PDFs, runs OCR, inspects page geometry, and exports editable DOCX files in the browser with WebAssembly and Web Workers.</p>
-            </div>
-            <div class="project-stack">Astro · WASM · OCR</div>
-            <svg class="project-arrow" aria-hidden="true" viewBox="0 0 32 32"><path d="M4 28 28 4M10 4h18v18" /></svg>
-          </a>
-
-          <a class="project-row" href="https://github.com/ahsanmubariz/dpop-auth-demo" target="_blank" rel="noreferrer">
-            <div class="project-index" aria-hidden="true"><span>PROOF</span><i></i></div>
-            <div class="project-main">
-              <h3>DPoP Auth Demo</h3>
-              <p>A React and Express demo of proof-of-possession tokens bound to a key controlled by the browser.</p>
-            </div>
-            <div class="project-stack">JavaScript · OAuth · JOSE</div>
-            <svg class="project-arrow" aria-hidden="true" viewBox="0 0 32 32"><path d="M4 28 28 4M10 4h18v18" /></svg>
-          </a>
-
-          <a class="project-row" href="https://github.com/ahsanmubariz/go_htmx_fiber_boilerplate" target="_blank" rel="noreferrer">
-            <div class="project-index" aria-hidden="true"><span>STACK</span><i></i></div>
-            <div class="project-main">
-              <h3>Go + HTMX + Fiber</h3>
-              <p>A full-stack starter for Go, HTMX, Fiber, and PostgreSQL, with server-rendered interactions and CSRF protection.</p>
-            </div>
-            <div class="project-stack">Go · HTMX · PostgreSQL</div>
-            <svg class="project-arrow" aria-hidden="true" viewBox="0 0 32 32"><path d="M4 28 28 4M10 4h18v18" /></svg>
-          </a>
-
-          <a class="project-row" href="https://github.com/ahsanmubariz/webauthn_sample" target="_blank" rel="noreferrer">
-            <div class="project-index" aria-hidden="true"><span>TRUST</span><i></i></div>
-            <div class="project-main">
-              <h3>WebAuthn Sample</h3>
-              <p>A Next.js and Express example for registering and authenticating with public-key credentials.</p>
-            </div>
-            <div class="project-stack">TypeScript · WebAuthn</div>
-            <svg class="project-arrow" aria-hidden="true" viewBox="0 0 32 32"><path d="M4 28 28 4M10 4h18v18" /></svg>
-          </a>
-        </div>
-
-        <a class="all-work-link" href="https://github.com/ahsanmubariz?tab=repositories" target="_blank" rel="noreferrer">
-          <span>All public repositories</span>
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h15M14 6l6 6-6 6" /></svg>
-        </a>
-      </section>
-
-      <section class="writing-section" id="writing" aria-labelledby="writing-title">
-        <div class="writing-heading">
-          <h2 id="writing-title">Build notes.</h2>
-          <p>Implementation details and security tradeoffs from testing standards against real browsers.</p>
-        </div>
-
-        <div class="writing-list">
-          <a href="https://medium.com/@ahsanmubariz/building-a-fully-offline-pdf-parser-browser-ocr-and-spatial-docx-generator-31645a8d9c10" target="_blank" rel="noreferrer">
-            <time datetime="2026-06-18">Jun 18, 2026</time>
-            <h3>Building a Fully Offline PDF Parser, Browser OCR, and Spatial DOCX Generator</h3>
-            <span>4 min read</span>
-          </a>
-          <a href="https://medium.com/@ahsanmubariz/securing-your-web-authentication-a-practical-guide-to-dpop-in-web-apps-07b20c90c1d9" target="_blank" rel="noreferrer">
-            <time datetime="2025-12-27">Dec 27, 2025</time>
-            <h3>Securing Your Web Authentication: A Practical Guide to DPoP in Web Apps</h3>
-            <span>5 min read</span>
-          </a>
-          <a href="https://medium.com/@ahsanmubariz/how-to-create-a-full-stack-boilerplate-with-go-fiber-and-htmx-6012452aaa96" target="_blank" rel="noreferrer">
-            <time datetime="2025-07-19">Jul 19, 2025</time>
-            <h3>How to Create a Full-Stack Boilerplate with Go, Fiber, and HTMX</h3>
-            <span>6 min read</span>
-          </a>
-          <a href="https://medium.com/@ahsanmubariz/implementing-webauthn-authentication-in-next-js-and-express-a-simple-implementation-example-6b28012b5435" target="_blank" rel="noreferrer">
-            <time datetime="2024-12-27">Dec 27, 2024</time>
-            <h3>Implementing WebAuthn Authentication in Next.js and Express</h3>
-            <span>6 min read</span>
-          </a>
-        </div>
-
-        <a class="medium-link" href="https://medium.com/@ahsanmubariz" target="_blank" rel="noreferrer">
-          More writing on Medium
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h15M14 6l6 6-6 6" /></svg>
-        </a>
-      </section>
-
-      <section class="about-section" id="about" aria-labelledby="about-title">
-        <div class="about-copy">
-          <h2 id="about-title">Across product and code.</h2>
-          <p class="about-lead">
-            I’m Ahsan Mubariz, a product owner at INA Digital / PERURI. My background is in software engineering, infrastructure, and cybersecurity.
-          </p>
+      <section class="stack" id="stack" aria-labelledby="stack-title">
+        <header class="section-head">
+          <h2 id="stack-title">From silicon to browser.</h2>
           <p>
-            I currently work on digital identity for INApas, PERURI ID, and enterprise IAM products. That means researching user journeys, standards, security, technology, and implementation options. Before moving into product, I built web, mobile, backend, and infrastructure systems across several teams and industries.
+            Identity fails at whichever layer nobody tested. These are the layers I have built
+            and tested myself, starting from the deepest.
           </p>
-        </div>
+        </header>
 
-        <ol class="experience-track" aria-label="Selected experience">
-          <li>
-            <time>2024 — now</time>
-            <h3>Product Owner</h3>
-            <p>INA Digital / PERURI · Digital identity products and long-term roadmaps.</p>
+        <ol class="layers">
+          <li class="layer">
+            <p class="layer-name">Silicon</p>
+            <div class="layer-main">
+              <h3>OpenMLDSA</h3>
+              <p>
+                NIST’s post-quantum signature standard (ML-DSA, FIPS 204) as synthesizable
+                Verilog: KeyGen, Sign and Verify for all three parameter sets. It passes 631 of
+                631 Wycheproof vectors in simulation.
+              </p>
+              <p class="layer-note">A simulation-tested reference design. Side-channel hardening comes in v2.</p>
+            </div>
+            <p class="layer-tags">Verilog · cocotb · FIPS 204</p>
+            <ul class="layer-links">
+              <li><a href="https://github.com/ahsanmubariz/openmldsa-coprocessor">Code</a></li>
+              <li><a href="https://medium.com/@ahsanmubariz/i-implemented-nists-post-quantum-signature-standard-in-verilog-validation-broke-it-four-ways-865fe5a41342">Write-up</a></li>
+            </ul>
           </li>
-          <li>
-            <time>2021 — 2024</time>
-            <h3>Engineer → Project Officer</h3>
-            <p>Built full-stack systems and infrastructure, researched digital public infrastructure, and worked on solution design.</p>
+
+          <li class="layer">
+            <p class="layer-name">Chip</p>
+            <div class="layer-main">
+              <h3>eMRTD applet</h3>
+              <p>
+                A PACE-capable ePassport applet (ICAO 9303) for Java Card 3.0.5. It runs on the
+                JVM, so I can test it against the stock JMRTD reader without a card or a
+                card reader.
+              </p>
+            </div>
+            <p class="layer-tags">Java Card · ICAO 9303 · PACE</p>
+            <ul class="layer-links">
+              <li><a href="https://github.com/ahsanmubariz/emrtd-applet">Code</a></li>
+            </ul>
           </li>
-          <li>
-            <time>2015 — 2020</time>
-            <h3>Networks → Degree</h3>
-            <p>Started in network engineering, then earned a degree in Computer and Network Engineering with a 3.88 GPA.</p>
+
+          <li class="layer">
+            <p class="layer-name">Network</p>
+            <div class="layer-main">
+              <h3>Post-quantum readiness scanners</h3>
+              <p>
+                One scanner checks how ready a TLS endpoint is for post-quantum cryptography:
+                handshake, certificates, HTTP/3 and CDN. The other sweeps code, dependencies
+                and binaries and exports a CycloneDX cryptography bill of materials.
+              </p>
+            </div>
+            <p class="layer-tags">Python · Go · CBOM</p>
+            <ul class="layer-links">
+              <li><a href="https://github.com/ahsanmubariz/pqc_readiness_scan">Endpoint scanner</a></li>
+              <li><a href="https://github.com/ahsanmubariz/pqcscan">Codebase scanner</a></li>
+              <li><a href="https://medium.com/@ahsanmubariz/a-pqc-tls-handshake-can-still-leave-authentication-exposed-4d10869db6cb">Write-up</a></li>
+            </ul>
+          </li>
+
+          <li class="layer">
+            <p class="layer-name">Credential</p>
+            <div class="layer-main">
+              <h3>Identity wallet</h3>
+              <p>
+                A phone wallet that controls a <code>did:web</code> identity, receives a
+                holder-bound SD-JWT credential over OpenID4VCI and presents it over OpenID4VP.
+                There is no blockchain anywhere in it.
+              </p>
+            </div>
+            <p class="layer-tags">React Native · SD-JWT · OpenID4VC</p>
+            <ul class="layer-links">
+              <li><a href="https://github.com/ahsanmubariz/did-demo">Code</a></li>
+              <li><a href="https://medium.com/@ahsanmubariz/i-develop-a-digital-identity-wallet-demo-without-a-blockchain-d8c3e1339c7d">Write-up</a></li>
+            </ul>
+          </li>
+
+          <li class="layer">
+            <p class="layer-name">Session</p>
+            <div class="layer-main">
+              <h3>Token binding demos</h3>
+              <p>
+                Three answers to the same question: what stops a stolen token? DPoP binds it to
+                a key the browser holds, WebAuthn removes the password, and PASETO rules out
+                algorithm confusion.
+              </p>
+            </div>
+            <p class="layer-tags">OAuth · WebAuthn · PASETO</p>
+            <ul class="layer-links">
+              <li><a href="https://github.com/ahsanmubariz/dpop-auth-demo">DPoP</a></li>
+              <li><a href="https://github.com/ahsanmubariz/webauthn_sample">WebAuthn</a></li>
+              <li><a href="https://github.com/ahsanmubariz/paseto_demo">PASETO</a></li>
+              <li><a href="https://medium.com/@ahsanmubariz/securing-your-web-authentication-a-practical-guide-to-dpop-in-web-apps-07b20c90c1d9">DPoP write-up</a></li>
+            </ul>
+          </li>
+
+          <li class="layer">
+            <p class="layer-name">Device</p>
+            <div class="layer-main">
+              <h3>Local-first tools</h3>
+              <p>
+                Software that does its work without sending your files anywhere: a PDF parser
+                with OCR that exports editable DOCX inside the browser, and an Indonesian
+                speech-to-text tool that runs on a plain CPU.
+              </p>
+            </div>
+            <p class="layer-tags">WebAssembly · OCR · Speech-to-text</p>
+            <ul class="layer-links">
+              <li><a href="https://github.com/ahsanmubariz/offline_pdf_parser_wasm">PDF parser</a></li>
+              <li><a href="https://github.com/ahsanmubariz/indo-audio-transcribe">Transcriber</a></li>
+              <li><a href="https://medium.com/@ahsanmubariz/building-a-fully-offline-pdf-parser-browser-ocr-and-spatial-docx-generator-31645a8d9c10">Write-up</a></li>
+            </ul>
           </li>
         </ol>
 
-        <ul class="credentials" aria-label="Certifications and capabilities">
-          <li>PSM I</li><li>PSPO I</li><li>CEH</li><li>Full-stack development</li>
-        </ul>
+        <a class="more-link" href="https://github.com/ahsanmubariz?tab=repositories">All 31 public repositories on GitHub</a>
       </section>
 
-      <section class="contact-section" aria-labelledby="contact-title">
-        <div class="contact-route" aria-hidden="true"><span></span><i></i><span></span></div>
-        <h2 id="contact-title">Working on digital identity or security?</h2>
-        <p>Let’s compare notes on product strategy, technical tradeoffs, or a prototype you need to test.</p>
-        <div class="contact-actions">
-          <a href="https://www.linkedin.com/in/ahsan-mubariz-7b070b184/" target="_blank" rel="noreferrer">Connect on LinkedIn</a>
-          <a href="https://github.com/ahsanmubariz" target="_blank" rel="noreferrer">View GitHub</a>
+      <section class="writing" id="writing" aria-labelledby="writing-title">
+        <header class="section-head">
+          <h2 id="writing-title">I write down what broke.</h2>
+          <p>Build notes and explainers, in English and Bahasa Indonesia.</p>
+        </header>
+
+        <div class="years">
+          <section class="year" aria-labelledby="y2026">
+            <h3 id="y2026">2026</h3>
+            <ul class="posts">
+              <li>
+                <a href="https://medium.com/@ahsanmubariz/rsa-2048-tidak-akan-jebol-pada-2029-namun-mengapa-raksasa-teknologi-mempercepat-migrasi-pqc-d88572407d3a">
+                  <time datetime="2026-12-18">18 Dec</time>
+                  <abbr class="lang" title="Bahasa Indonesia">ID</abbr>
+                  <span class="post-title" lang="id">RSA-2048 Tidak Akan Jebol pada 2029, Namun Mengapa Raksasa Teknologi Mempercepat Migrasi PQC?</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://medium.com/@ahsanmubariz/i-implemented-nists-post-quantum-signature-standard-in-verilog-validation-broke-it-four-ways-865fe5a41342">
+                  <time datetime="2026-12-18">18 Dec</time>
+                  <abbr class="lang" title="English">EN</abbr>
+                  <span class="post-title">I Implemented NIST’s Post-Quantum Signature Standard in Verilog — Validation Broke It Four Ways</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://medium.com/@ahsanmubariz/arsitektur-matematis-dan-implementasi-zero-knowledge-proof-dari-teori-kompleksitas-hingga-sirkuit-ae36a26622a3">
+                  <time datetime="2026-11-27">27 Nov</time>
+                  <abbr class="lang" title="Bahasa Indonesia">ID</abbr>
+                  <span class="post-title" lang="id">Arsitektur Matematis dan Implementasi Zero-Knowledge Proof: Dari Teori Kompleksitas hingga Sirkuit</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://medium.com/@ahsanmubariz/a-pqc-tls-handshake-can-still-leave-authentication-exposed-4d10869db6cb">
+                  <time datetime="2026-08-04">4 Aug</time>
+                  <abbr class="lang" title="English">EN</abbr>
+                  <span class="post-title">A PQC TLS Handshake Can Still Leave Authentication Exposed</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://medium.com/@ahsanmubariz/i-develop-a-digital-identity-wallet-demo-without-a-blockchain-d8c3e1339c7d">
+                  <time datetime="2026-08-03">3 Aug</time>
+                  <abbr class="lang" title="English">EN</abbr>
+                  <span class="post-title">I Develop a Digital Identity Wallet Demo Without a Blockchain</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://medium.com/@ahsanmubariz/building-a-fully-offline-pdf-parser-browser-ocr-and-spatial-docx-generator-31645a8d9c10">
+                  <time datetime="2026-06-18">18 Jun</time>
+                  <abbr class="lang" title="English">EN</abbr>
+                  <span class="post-title">Building a Fully Offline PDF Parser, Browser OCR, and Spatial DOCX Generator</span>
+                </a>
+              </li>
+            </ul>
+          </section>
+
+          <section class="year" aria-labelledby="y2025">
+            <h3 id="y2025">2025</h3>
+            <ul class="posts">
+              <li>
+                <a href="https://medium.com/@ahsanmubariz/securing-your-web-authentication-a-practical-guide-to-dpop-in-web-apps-07b20c90c1d9">
+                  <time datetime="2025-12-27">27 Dec</time>
+                  <abbr class="lang" title="English">EN</abbr>
+                  <span class="post-title">Securing Your Web Authentication: A Practical Guide to DPoP in Web Apps</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://medium.com/@ahsanmubariz/how-to-create-a-full-stack-boilerplate-with-go-fiber-and-htmx-6012452aaa96">
+                  <time datetime="2025-07-19">19 Jul</time>
+                  <abbr class="lang" title="English">EN</abbr>
+                  <span class="post-title">How to Create a Full-Stack Boilerplate with Go, Fiber, and HTMX</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://blog.inapas.go.id/zero-knowledge-proof-teknologi-ajaib-pelindung-data-pribadi-daf306b42ae0">
+                  <time datetime="2025-01-17">17 Jan</time>
+                  <abbr class="lang" title="Bahasa Indonesia">ID</abbr>
+                  <span class="post-title" lang="id">Zero-knowledge-proof: Teknologi Ajaib Pelindung Data Pribadi</span>
+                  <span class="venue">INApas blog</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://medium.com/@ahsanmubariz/understanding-cryptographic-assertions-a-guide-to-digital-identity-verification-1f63d67dbcd1">
+                  <time datetime="2025-01-17">17 Jan</time>
+                  <abbr class="lang" title="English">EN</abbr>
+                  <span class="post-title">Understanding Cryptographic Assertions: A Guide to Digital Identity Verification</span>
+                </a>
+              </li>
+            </ul>
+          </section>
         </div>
+
+        <a class="more-link" href="https://medium.com/@ahsanmubariz">Everything on Medium</a>
+      </section>
+
+      <section class="record" id="record" aria-labelledby="record-title">
+        <header class="section-head">
+          <h2 id="record-title">On the record.</h2>
+          <p>Network engineering, then code, then product. I kept the code.</p>
+        </header>
+
+        <ol class="timeline">
+          <li>
+            <p class="when">2024 — now</p>
+            <h3>Product Owner, INA Digital · PERURI</h3>
+            <p>Digital identity: INApas, PERURI ID and custom IAM. Research, roadmap, backlog and stakeholder alignment. Joined as Project Officer in January 2024.</p>
+          </li>
+          <li>
+            <p class="when">2022 — now</p>
+            <h3>Digital Trainee → IT Staff, PERURI</h3>
+            <p>Built web, mobile and backend applications for internal teams and client needs, mostly React and Node.js.</p>
+          </li>
+          <li>
+            <p class="when">2025</p>
+            <h3>Freelance full-stack engineer</h3>
+            <p>A custom asset management and maintenance system.</p>
+          </li>
+          <li>
+            <p class="when">2023</p>
+            <h3>Back End Developer, CyberDIG</h3>
+            <p>Part-time and remote. Backend modules in Java Spring Boot.</p>
+          </li>
+          <li>
+            <p class="when">2021 — 2022</p>
+            <h3>Programmer, PT Samamaju Prima</h3>
+            <p>Makassar. Applications on a custom PHP and jQuery single-page framework, plus Spring Boot services.</p>
+          </li>
+          <li>
+            <p class="when">2016 — 2020</p>
+            <h3>Politeknik Negeri Ujung Pandang</h3>
+            <p>Applied bachelor’s in Computer and Network Engineering, GPA 3.88. Chaired the Computer and Network Community in 2019–2020.</p>
+          </li>
+        </ol>
+
+        <div class="creds">
+          <h3>Certified</h3>
+          <ul>
+            <li><b>PSM I</b> Professional Scrum Master, Scrum.org, 2026</li>
+            <li><b>SFC</b> Scrum Fundamentals Certified, SCRUMstudy, 2025</li>
+            <li><b>CEH</b> Certified Ethical Hacker, EC-Council</li>
+            <li><b>CCNAv7</b> Introduction to Networks; Enterprise Networking, Security and Automation</li>
+          </ul>
+          <a class="more-link" href="https://www.linkedin.com/in/ahsan-mubariz-7b070b184/">All 26 certifications on LinkedIn</a>
+        </div>
+      </section>
+
+      <section class="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title">Working on identity, or on a post-quantum migration?</h2>
+        <p>I’m glad to compare notes on product strategy, standards, or a prototype you need to test.</p>
+        <ul class="contact-links">
+          <li><a href="https://www.linkedin.com/in/ahsan-mubariz-7b070b184/">LinkedIn</a></li>
+          <li><a href="https://github.com/ahsanmubariz">GitHub</a></li>
+          <li><a href="https://medium.com/@ahsanmubariz">Medium</a></li>
+        </ul>
       </section>
     </main>
 
     <footer class="site-footer">
-      <p>© <span data-year></span> Ahsan Mubariz</p>
-      <p>Digital identity · product ownership · software engineering</p>
-      <a href="#top">Back to top</a>
+      <p>© <span data-year>2026</span> Ahsan Mubariz</p>
+      <p>Specimen. Not valid for travel.</p>
     </footer>
 
-    <div class="cursor-signal" data-cursor aria-hidden="true"><i></i></div>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

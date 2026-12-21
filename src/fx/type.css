@@ -1,0 +1,158 @@
+/* Scoped to html.fx-type: with motion off the class is removed and the page is static. */
+
+/* Hero: width is driven by --wd (62–125) on the h1 only. */
+html.fx-type .hero {
+  overflow-x: clip;
+}
+html.fx-type .hero-name.fx {
+  font-stretch: calc(var(--wd, 125) * 1%);
+  transform-origin: 0 100%;
+}
+html.fx-type:root:not([data-motion='off']) .hero-lede {
+  animation: none;
+}
+
+/* Decoding headings: unresolved chars are mono MRZ filler in the accent ink. */
+/* Resolved chars stay inline so kerning survives; only filler and the finale need boxes. */
+html.fx-type .dc {
+  text-align: center;
+  white-space: nowrap;
+}
+html.fx-type .dc.scr,
+html.fx-type .contact .dc {
+  display: inline-block;
+}
+html.fx-type .dc.scr {
+  font-family: var(--mono);
+  font-weight: 500;
+  font-stretch: 75%;
+  font-size: 0.55em;
+  letter-spacing: 0;
+  color: var(--ink-b);
+}
+
+/* Writing: scan wipe + typed MRZ underline. */
+html.fx-type .posts li {
+  position: relative;
+  overflow-x: clip;
+}
+html.fx-type .posts a {
+  position: relative;
+}
+html.fx-type .posts a:hover .post-title {
+  text-decoration: none;
+}
+.scan {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-right: 2px solid var(--ink-b);
+  background: linear-gradient(90deg, transparent 60%, color-mix(in oklab, var(--ink-b) 14%, transparent));
+  will-change: transform;
+}
+.mrz-ul {
+  position: absolute;
+  left: 8.25rem;
+  right: 0;
+  bottom: 0.2rem;
+  overflow: hidden;
+  white-space: nowrap;
+  font: 500 0.55rem/1 var(--mono);
+  font-stretch: 75%;
+  letter-spacing: 0.05em;
+  color: var(--ink-b);
+  clip-path: inset(0 100% 0 0);
+  pointer-events: none;
+}
+
+/* Record: spine, travelling node, per-entry ticks, flip-clock dates. */
+html.fx-type .timeline {
+  position: relative;
+}
+html.fx-type .timeline li {
+  position: relative;
+}
+.spine {
+  position: absolute;
+  left: -0.85rem;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--rule);
+  pointer-events: none;
+}
+.spine-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--ink-b);
+  transform-origin: top;
+  transform: scaleY(0);
+}
+.spine-dot {
+  position: absolute;
+  left: -0.85rem;
+  top: 0;
+  width: 9px;
+  height: 9px;
+  margin: -4.5px 0 0 -4.5px;
+  border-radius: 50%;
+  background: var(--ink-b);
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--ink-b) 20%, transparent), 0 0 14px var(--ink-b);
+  pointer-events: none;
+  will-change: transform;
+}
+html.fx-type .timeline li::before {
+  content: '';
+  position: absolute;
+  left: -0.85rem;
+  top: 1.75rem;
+  width: 5px;
+  height: 5px;
+  translate: -50% 0;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  background: var(--paper);
+  transition: background 0.4s, border-color 0.4s;
+}
+html.fx-type .timeline li.is-on::before {
+  background: var(--ink-b);
+  border-color: var(--ink-b);
+}
+.flap {
+  display: inline-block;
+}
+
+/* Header progress: a line of '<' that fills with the page. */
+.site-header .prog {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 7px;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+  font: 500 6px/7px var(--mono);
+  font-stretch: 75%;
+  letter-spacing: 0.35em;
+}
+.prog span {
+  position: absolute;
+  inset: 0;
+}
+.prog .dim {
+  color: var(--rule);
+}
+.prog .lit {
+  color: var(--ink-b);
+  filter: var(--glow);
+  clip-path: inset(0 100% 0 0);
+}
+
+/* Contact links: underline drawn with a background so it can animate. */
+html.fx-type .contact-links a {
+  text-decoration: none;
+  background: linear-gradient(var(--ink-b), var(--ink-b)) 0 100% / 0% 2px no-repeat;
+  padding-bottom: 0.12em;
+}
