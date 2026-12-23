@@ -83,8 +83,8 @@ export default function mount() {
   const portrait = card?.querySelector('.doc-portrait');
   const pSvg = portrait?.querySelector('svg');
   const mrz = card?.querySelector('.mrz');
-  const hero = document.querySelector('.hero');
-  if (!card || !portrait || !mrz || !hero) return () => {};
+  const ground = document.querySelector('.ground');
+  if (!card || !portrait || !mrz || !ground) return () => {};
 
   const root = document.documentElement;
   const touch = matchMedia('(hover: none), (pointer: coarse)').matches;
@@ -298,11 +298,13 @@ export default function mount() {
 
   /* ---------- intro + scroll sequence ---------- */
   const ctx = gsap.context(() => {
-    gsap.from(card, { opacity: 0, duration: 0.9, ease: 'power2.out' });
-    gsap.to(S, { k: 0, duration: 1.5, ease: 'expo.out' });
-    gsap.to(S, { rev: 1, duration: 2.2, delay: 0.3, ease: 'power2.inOut' });
     gsap
-      .timeline({ scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: 0.6 } })
+      .timeline({ scrollTrigger: { trigger: doc, start: 'top 80%', once: true } })
+      .from(card, { opacity: 0, duration: 0.9, ease: 'power2.out' }, 0)
+      .to(S, { k: 0, duration: 1.5, ease: 'expo.out' }, 0)
+      .to(S, { rev: 1, duration: 2.2, ease: 'power2.inOut' }, 0.3);
+    gsap
+      .timeline({ scrollTrigger: { trigger: doc, start: 'center center', end: 'bottom top', scrub: 0.6 } })
       .to(S, { rx: 55, rz: -7, y: 70, s: 0.88, p: 1, spin: 200, ease: 'none', duration: 1 }, 0)
       .fromTo(S, { scan: 0 }, { scan: 1, ease: 'none', duration: 0.6 }, 0.12);
   });

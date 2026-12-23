@@ -29,6 +29,14 @@
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
+    <!-- UV light: each plate's ink fluoresces in its own colour while its paper goes dark. -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <filter id="uv-violet" color-interpolation-filters="sRGB"><feColorMatrix values="-0.646 0 0 0 0.646 -0.526 0 0 0 0.518 -1.047 0 0 0 1.094 0 0 0 1 0" /></filter>
+      <filter id="uv-shore" color-interpolation-filters="sRGB"><feColorMatrix values="0.650 0 0 0 0.075 0.574 0 0 0 0.027 0.846 0 0 0 0.230 0 0 0 1 0" /></filter>
+      <filter id="uv-pink" color-interpolation-filters="sRGB"><feColorMatrix values="-1.148 0 0 0 1.103 -0.483 0 0 0 0.479 -0.693 0 0 0 0.772 0 0 0 1 0" /></filter>
+      <filter id="uv-cyan" color-interpolation-filters="sRGB"><feColorMatrix values="-0.263 0 0 0 0.298 -0.765 0 0 0 0.736 -0.856 0 0 0 0.920 0 0 0 1 0" /></filter>
+      <filter id="uv-yellow" color-interpolation-filters="sRGB"><feColorMatrix values="-1.148 0 0 0 1.103 -1.043 0 0 0 0.988 -0.268 0 0 0 0.385 0 0 0 1 0" /></filter>
+    </svg>
     <svg class="fibers" data-fibers aria-hidden="true" preserveAspectRatio="none"></svg>
 
     <header class="site-header">
@@ -53,18 +61,31 @@
 
     <main id="main">
       <section class="hero" id="top" aria-labelledby="hero-title">
-        <h1 id="hero-title" class="hero-name">
-          <span>Ahsan</span>
-          <span>Mubariz</span>
-        </h1>
+        <div class="vista">
+          <img class="plate plate-sky" src="./src/assets/plates/sky.webp" width="1920" height="1080" alt="" fetchpriority="high" />
+          <div class="vista-name">
+            <p class="hero-tag">Digital identity, from silicon to browser.</p>
+            <h1 id="hero-title" class="hero-name">
+              <span>Ahsan</span>
+              <span>Mubariz</span>
+            </h1>
+          </div>
+          <img class="plate plate-volcano" src="./src/assets/plates/volcano.webp" width="1920" height="900" alt="" />
+          <img class="plate plate-sea" src="./src/assets/plates/sea.webp" width="1920" height="620" alt="" />
+          <img class="plate plate-ship" src="./src/assets/plates/ship.webp" width="872" height="602" alt="" />
+          <img class="plate plate-shore" src="./src/assets/plates/shore.webp" width="1920" height="1080" alt="" />
+        </div>
+      </section>
 
+      <section class="ground" aria-label="About">
+        <img class="plate plate-strata" src="./src/assets/plates/strata.webp" width="1152" height="864" alt="" loading="lazy" />
+        <div class="ground-inner">
         <p class="hero-lede">
           I own digital identity products at INA Digital, the GovTech team at PERURI:
           INApas, PERURI ID and custom IAM. Alongside that, I build the parts product
           owners usually only read about, from post-quantum signatures in Verilog to an
           ePassport chip applet.
         </p>
-
         <figure class="doc">
           <div class="doc-card">
             <p class="microprint" aria-hidden="true">AHSANMUBARIZ·IDENTITY·TRUST·AHSANMUBARIZ·IDENTITY·TRUST·AHSANMUBARIZ·IDENTITY·TRUST·AHSANMUBARIZ·IDENTITY·TRUST·AHSANMUBARIZ·IDENTITY·TRUST·AHSANMUBARIZ·IDENTITY·TRUST·</p>
@@ -102,6 +123,7 @@
             every passport reader runs. Some of the ink only shows under UV.
           </figcaption>
         </figure>
+        </div>
       </section>
 
       <section class="stack" id="stack" aria-labelledby="stack-title">
@@ -116,6 +138,7 @@
         <ol class="layers">
           <li class="layer">
             <p class="layer-name">Silicon</p>
+            <img class="layer-plate" src="./src/assets/plates/silicon.webp" width="900" height="600" alt="" loading="lazy" />
             <div class="layer-main">
               <h3>OpenMLDSA</h3>
               <p>
@@ -134,6 +157,7 @@
 
           <li class="layer">
             <p class="layer-name">Chip</p>
+            <img class="layer-plate" src="./src/assets/plates/chip.webp" width="900" height="600" alt="" loading="lazy" />
             <div class="layer-main">
               <h3>eMRTD applet</h3>
               <p>
@@ -150,6 +174,7 @@
 
           <li class="layer">
             <p class="layer-name">Network</p>
+            <img class="layer-plate" src="./src/assets/plates/network.webp" width="900" height="600" alt="" loading="lazy" />
             <div class="layer-main">
               <h3>Post-quantum readiness scanners</h3>
               <p>
@@ -168,6 +193,7 @@
 
           <li class="layer">
             <p class="layer-name">Credential</p>
+            <img class="layer-plate" src="./src/assets/plates/credential.webp" width="900" height="600" alt="" loading="lazy" />
             <div class="layer-main">
               <h3>Identity wallet</h3>
               <p>
@@ -185,6 +211,7 @@
 
           <li class="layer">
             <p class="layer-name">Session</p>
+            <img class="layer-plate" src="./src/assets/plates/session.webp" width="900" height="600" alt="" loading="lazy" />
             <div class="layer-main">
               <h3>Token binding demos</h3>
               <p>
@@ -204,6 +231,7 @@
 
           <li class="layer">
             <p class="layer-name">Device</p>
+            <img class="layer-plate" src="./src/assets/plates/device.webp" width="900" height="600" alt="" loading="lazy" />
             <div class="layer-main">
               <h3>Local-first tools</h3>
               <p>
@@ -377,6 +405,11 @@
           <li><a href="https://github.com/ahsanmubariz">GitHub</a></li>
           <li><a href="https://medium.com/@ahsanmubariz">Medium</a></li>
         </ul>
+        <div class="harbour" aria-hidden="true">
+          <img class="plate plate-volcano" src="./src/assets/plates/volcano.webp" width="1920" height="900" alt="" loading="lazy" />
+          <img class="plate plate-sea" src="./src/assets/plates/sea.webp" width="1920" height="620" alt="" loading="lazy" />
+          <img class="plate plate-ship" src="./src/assets/plates/ship.webp" width="872" height="602" alt="" loading="lazy" />
+        </div>
       </section>
     </main>
 

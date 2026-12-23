@@ -5,66 +5,6 @@ const NS = 'http://www.w3.org/2000/svg';
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const smooth = (v) => v * v * (3 - 2 * v);
 
-/* Per-layer line art, drawn on a 250×160 plate. Strokes use currentColor. */
-function rosette(cx, cy) {
-  let d = '';
-  for (let k = 0; k < 9; k++) {
-    const base = 18 + k * 5;
-    for (let i = 0; i <= 160; i++) {
-      const t = (i / 160) * Math.PI * 2;
-      const r = base + 7 * Math.sin(9 * t + k * 0.35);
-      d += `${i ? 'L' : 'M'}${(cx + r * Math.cos(t)).toFixed(1)} ${(cy + r * Math.sin(t) * 0.72).toFixed(1)}`;
-    }
-    d += 'Z';
-  }
-  return `<path d="${d}"/>`;
-}
-function ribbons() {
-  let a = '', b = '';
-  for (let i = 0; i <= 120; i++) {
-    const x = 12 + (i / 120) * 226;
-    a += `${i ? 'L' : 'M'}${x.toFixed(1)} ${(80 + 34 * Math.sin(i / 9)).toFixed(1)}`;
-    b += `${i ? 'L' : 'M'}${x.toFixed(1)} ${(80 + 34 * Math.sin(i / 9 + Math.PI)).toFixed(1)}`;
-  }
-  return `<path d="${a}"/><path d="${b}"/><circle cx="125" cy="80" r="11"/><path d="M125 69V91M114 80H136"/>`;
-}
-function grid(x0, x1, y0, y1, s) {
-  let d = '';
-  for (let x = x0; x <= x1; x += s) d += `M${x} ${y0}V${y1}`;
-  for (let y = y0; y <= y1; y += s) d += `M${x0} ${y}H${x1}`;
-  return `<path d="${d}" opacity=".3"/>`;
-}
-const ART = [
-  // Silicon: die with bond fingers
-  () =>
-    grid(10, 240, 10, 150, 14) +
-    '<rect x="70" y="40" width="110" height="80"/><rect x="86" y="56" width="78" height="48"/>' +
-    '<path d="M70 60H28M70 80H28M70 100H28M180 60H222M180 80H222M180 100H222M100 40V14M125 40V14M150 40V14M100 120V146M125 120V146M150 120V146"/>' +
-    '<path d="M100 72H150M100 88H150M112 72V88M138 72V88"/>',
-  // Chip: ISO 7816 contact pad inside an antenna loop
-  () => {
-    let s = '';
-    for (let k = 0; k < 4; k++) s += `<rect x="${12 + k * 6}" y="${12 + k * 6}" width="${226 - k * 12}" height="${136 - k * 12}" rx="8"/>`;
-    for (let c = 0; c < 2; c++) for (let r = 0; r < 4; r++) s += `<rect x="${97 + c * 34}" y="${34 + r * 24}" width="26" height="18" rx="3"/>`;
-    return s + '<path d="M123 34V124M97 80H149" opacity=".5"/>';
-  },
-  // Network: nodes and links
-  () => {
-    const n = [[30, 110], [70, 40], [110, 100], [150, 36], [190, 96], [226, 50], [125, 138]];
-    let s = '';
-    for (let i = 0; i < n.length; i++) for (let j = i + 1; j < n.length; j++) if ((i * 7 + j * 3) % 4 < 2) s += `M${n[i]}L${n[j]}`;
-    return `<path d="${s}" opacity=".6"/>` + n.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5"/>`).join('') + '<path d="M96 28A40 40 0 0 1 154 28M84 18A58 58 0 0 1 166 18"/>';
-  },
-  // Credential: guilloche rosette
-  () => rosette(125, 80) + '<rect x="12" y="12" width="226" height="136" rx="6" opacity=".5"/>',
-  // Session: two ribbons locked by a key
-  ribbons,
-  // Device: a window with lines of text
-  () =>
-    '<rect x="26" y="20" width="198" height="120" rx="5"/><path d="M26 40H224"/><circle cx="38" cy="30" r="2.5"/><circle cx="48" cy="30" r="2.5"/><circle cx="58" cy="30" r="2.5"/>' +
-    '<path d="M44 62H150M44 76H190M44 90H130M44 104H176M44 118H108" opacity=".7"/><rect x="164" y="100" width="46" height="26" rx="3"/>',
-];
-
 /* Project a rig-space point the way CSS does (rotateX · rotateZ · perspective). */
 function project(x, y, z, rx, rz, persp) {
   const c = Math.cos(rz), s = Math.sin(rz);
@@ -148,15 +88,14 @@ export default function mount() {
     const gauge = el('nav', 'stk-gauge', stage);
     gauge.setAttribute('aria-label', 'Depth gauge');
 
-    /* Plies */
+    /* Plies: each layer's engraving moves onto its ply. */
+    const plates = layers.map((li) => li.querySelector('.layer-plate'));
     const plies = layers.map((li, i) => {
       const ply = el('div', 'stk-ply', rig);
       ply.style.setProperty('--c', i % 2 ? 'var(--ink-b)' : 'var(--ink-a)');
       el('div', 'stk-halo', ply);
       const top = el('div', 'stk-top', ply);
-      const art = el('svg', 'stk-art', top, true);
-      art.setAttribute('viewBox', '0 0 250 160');
-      art.innerHTML = ART[i]();
+      top.append(plates[i]);
       const lab = el('span', 'stk-ply-label', top);
       lab.textContent = `L${String(i + 1).padStart(2, '0')} · ${li.querySelector('.layer-name').textContent}`;
       ['n', 'e', 's', 'w'].forEach((s) => el('div', `stk-side stk-${s}`, ply));
@@ -225,7 +164,8 @@ export default function mount() {
         const x = a * g.W * 0.16;
         p.style.transform = `translate3d(${x}px,0,${z}px)`;
         p.style.setProperty('--a', a.toFixed(3));
-        p.style.opacity = 1 - (1 - a) * 0.45 * S.m * (0.4 + 0.6 * e);
+        // plies above the active one turn to glass so it stays readable; those below only dim
+        p.style.opacity = 1 - S.m * e * (0.86 * clamp(i - S.f) + 0.35 * clamp(S.f - i));
         if (a > 0.01 && (!best || a > best.a)) best = { a, i, x, z };
       });
       // leader line: from the active ply's rightmost corner to the panel
@@ -342,6 +282,7 @@ export default function mount() {
       layers.forEach((li, i) => {
         parts[i].forEach((n) => n.removeAttribute('style'));
         li.append(...home[i]);
+        home[i][0].after(plates[i]);
       });
       stage.remove();
       section.classList.remove('stk-on');
