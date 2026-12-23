@@ -75,14 +75,6 @@ export default function mount() {
         hero.style.removeProperty('--wd');
         hero.style.transform = '';
       });
-
-      // Second line drifts apart as the hero leaves.
-      gsap.to(lines[1], {
-        letterSpacing: '0.1em',
-        opacity: 0,
-        ease: 'none',
-        scrollTrigger: { trigger: '.hero', start: 'top top', end: () => `+=${innerHeight * 0.85}`, scrub: true },
-      });
     }
 
     /* 3 · Intros: lines rise out of masks. onSplit re-splits on resize and font load. */
@@ -95,8 +87,7 @@ export default function mount() {
           onSplit: (self) => gsap.from(self.lines, { yPercent: 105, duration: 1.1, ease: OUT, stagger: 0.09, ...vars }),
         }),
       );
-    $('.hero-lede').forEach((el) => reveal(el, { delay: 0.75 }));
-    $('.section-head p').forEach((el) =>
+    $('.hero-lede, .section-head p').forEach((el) =>
       reveal(el, { delay: 0.12, scrollTrigger: { trigger: el, start: 'top 90%', once: true } }),
     );
 
@@ -126,6 +117,7 @@ export default function mount() {
                 const t = i < r ? real[i] : zone ? rnd() : '<';
                 if (c.textContent !== t) c.textContent = t;
                 c.classList.toggle('scr', i >= r);
+                if (i < r) c.style.removeProperty('width'); // resolved letters take their real advance
               });
             };
             draw(0);

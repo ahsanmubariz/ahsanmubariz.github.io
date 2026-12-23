@@ -1,0 +1,220 @@
+/* Engraved plates: the hero vista, the descent into the ground, and the harbour at the end.
+   Depth is scroll-driven CSS (transform); the pointer adds its own drift through `translate`.
+   Browsers without scroll timelines keep the still composition. */
+.plate {
+  position: absolute;
+  max-width: none;
+  object-fit: cover;
+  transform: var(--from, none);
+  pointer-events: none;
+  user-select: none;
+}
+
+@keyframes drift {
+  from { transform: var(--from, none); }
+  to { transform: var(--to, none); }
+}
+@supports ((animation-timeline: view()) and (animation-range: entry)) {
+  :root:not([data-motion='off']) :is(.plate, .vista-name) {
+    animation: drift linear both;
+    animation-timeline: --scene;
+    animation-range: var(--range, cover);
+  }
+  :root:not([data-motion='off']) .hero {
+    height: 190svh;
+  }
+}
+
+/* ---- hero: a landscape in five planes, with the name standing behind the mountain ---- */
+.hero {
+  --range: exit-crossing 0% exit-crossing 100%;
+  view-timeline: --scene;
+  max-width: none;
+  height: 100svh;
+  min-height: 34rem;
+  margin-top: calc(-1 * var(--header));
+  padding: 0;
+}
+.vista {
+  --mx: 0;
+  --my: 0;
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 34rem;
+  overflow: clip;
+  isolation: isolate;
+}
+.vista > * {
+  translate: calc(var(--mx) * var(--near, 0) * 1px) calc(var(--my) * var(--near, 0) * 0.5px);
+}
+.vista .plate {
+  left: -3%;
+  width: 106%;
+}
+.vista .plate-sky {
+  --near: -6;
+  --to: translateY(6%) scale(1.06);
+  top: -3%;
+  height: 106%;
+}
+.vista-name {
+  --near: 5;
+  --to: translateY(30svh);
+  position: absolute;
+  inset: calc(var(--header) + 3.5svh) var(--gutter) auto;
+  text-align: center;
+}
+.hero-tag {
+  display: inline-block;
+  margin-bottom: 1.4svh;
+  padding: 0.35rem 0.8rem;
+  background: var(--paper);
+  font: 500 clamp(0.72rem, 1.1vw, 0.9rem) / 1.4 var(--mono);
+  font-stretch: 87.5%;
+}
+.vista .plate-volcano {
+  --near: -10;
+  --from: translateY(15svh);
+  --to: translateY(2svh) scale(1.1);
+  bottom: 20svh;
+  height: 62svh;
+  object-position: 42% 100%;
+  transform-origin: 42% 100%;
+}
+.vista .plate-sea {
+  --near: -16;
+  --to: scale(1.25);
+  bottom: -2svh;
+  height: 32svh;
+  object-position: 50% 0;
+  transform-origin: 50% 0;
+}
+.vista .plate-ship {
+  --near: -26;
+  --from: translateX(-6vw);
+  --to: translate(24vw, 5svh) scale(1.35);
+  left: 50%;
+  bottom: 15svh;
+  width: clamp(15rem, 33vw, 36rem);
+  height: auto;
+  transform-origin: 50% 100%;
+}
+.vista .plate-shore {
+  --near: -44;
+  --to: scale(1.5);
+  left: -13%;
+  width: 126%;
+  bottom: -2svh;
+  height: 100svh;
+  object-position: 50% 100%;
+  transform-origin: 50% 100%;
+}
+@media (max-aspect-ratio: 1) {
+  .hero .hero-name {
+    font-size: min(14.4vw, 21svh);
+  }
+  .vista .plate-sky {
+    object-position: 72% 0;
+  }
+  .vista .plate-shore {
+    left: -32%;
+    width: 164%;
+    height: 62svh;
+    object-fit: fill;
+  }
+  .vista .plate-ship {
+    left: 28%;
+  }
+}
+
+/* ---- ground: roots straighten into circuit traces on the way down to Work ---- */
+.ground {
+  view-timeline: --scene;
+  position: relative;
+  max-width: none;
+  overflow: clip;
+  isolation: isolate;
+  padding-block: clamp(5rem, 16svh, 10rem) clamp(10rem, 34svh, 20rem);
+  background: #172338;
+}
+.plate-strata {
+  --from: translateY(-16%);
+  --to: translateY(0);
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 120%;
+}
+.ground-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  @media (width < 60rem) {
+    grid-template-columns: 1fr;
+  }
+}
+.hero-lede,
+.ground figcaption {
+  padding: 1.4rem 1.6rem;
+  background: var(--paper);
+  border-radius: 4px;
+}
+.ground figcaption {
+  padding: 0.7rem 0.9rem;
+}
+
+/* ---- harbour: the ship leaves ---- */
+.contact {
+  position: relative;
+}
+.harbour {
+  view-timeline: --scene;
+  position: relative;
+  height: clamp(15rem, min(62svh, 48vw), 40rem);
+  margin: 3rem calc(50% - 50vw) calc(-1 * clamp(4rem, 10vw, 8rem));
+  overflow-x: clip;
+  clip-path: inset(-60vh 0 0); /* the peak may rise past the top, nothing may spill below */
+  isolation: isolate;
+  .plate {
+    left: -3%;
+    width: 106%;
+  }
+  .plate-volcano {
+    --from: translateY(16%);
+    left: 30%;
+    bottom: 30%;
+    width: 78%;
+    height: auto;
+    mask-image: linear-gradient(90deg, transparent, #000 22%);
+  }
+  .plate-ship {
+    --from: translateX(-8vw);
+    --to: translateX(58vw);
+    left: 8%;
+    bottom: 22%;
+    width: clamp(12rem, 26vw, 26rem);
+    height: auto;
+  }
+  .plate-sea {
+    --from: translateY(14%);
+    bottom: -4%;
+    height: 40%;
+    object-position: 50% 0;
+  }
+}
+
+/* ---- UV light: every plane fluoresces in its own ink ---- */
+[data-uv] {
+  :is(.plate, .layer-plate) { filter: url('#uv-violet'); }
+  .ground { background: #0f0a24; }
+  .plate-strata { opacity: 0.5; }
+  .plate-shore { filter: url('#uv-shore'); }
+  .plate-volcano { filter: url('#uv-pink'); }
+  .plate-sea { filter: url('#uv-cyan'); }
+  .plate-ship { filter: url('#uv-yellow'); }
+}

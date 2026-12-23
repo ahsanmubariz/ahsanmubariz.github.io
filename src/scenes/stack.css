@@ -79,20 +79,12 @@
   opacity: calc(var(--a) * 0.9);
 }
 
-.stk-art {
+.stk-top .layer-plate {
   position: absolute;
   inset: 0;
-  width: 100%;
   height: 100%;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1;
-  stroke-linejoin: round;
-  opacity: calc(0.45 + var(--a) * 0.55);
-  filter: var(--glow);
-}
-.stk-art * {
-  vector-effect: non-scaling-stroke;
+  object-fit: cover;
+  border-radius: 0;
 }
 
 .stk-ply-label {

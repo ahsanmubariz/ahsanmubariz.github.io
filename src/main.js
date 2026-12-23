@@ -1,9 +1,11 @@
 import '@fontsource-variable/archivo/wdth.css';
 import '@fontsource-variable/martian-mono/wdth.css';
 import './style.css';
+import './scenes/vista.css';
 import { motionOn, register, start, stop } from './motion/core.js';
 import passport from './scenes/passport.js';
 import stack from './scenes/stack.js';
+import vista from './scenes/vista.js';
 import type from './fx/type.js';
 
 const SVG = 'http://www.w3.org/2000/svg';
@@ -127,6 +129,7 @@ toggle.addEventListener('click', () => {
 });
 
 /* Scenes mount after the rosettes and fibres exist, so they can animate them. */
+register(vista);
 register(passport);
 register(stack);
 register(type);
